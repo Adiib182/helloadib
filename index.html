@@ -592,9 +592,10 @@
 
             // Mengirim data form ke API Google Script menggunakan HTTP POST
             const response = await fetch(googleScriptURL, {
-                method: 'POST',
-                body: formData
-            });
+    method: 'POST',
+    body: formData,
+    redirect: 'follow' // 👈 Tambahkan baris ini!
+});
 
             const result = await response.json();
 
