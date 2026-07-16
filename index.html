@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adib | Interactive Resume</title>
+    <!-- Modern Gen Z Font: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #4f46e5;
+            --primary-light: #e0e7ff;
+            --accent: #ec4899;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px 120px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        /* --- BENTO BOX CARDS --- */
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+        }
+
+        /* --- FLOATING DOCK NAVIGATION --- */
+        .floating-nav {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 10px 15px;
+            border-radius: 100px;
+            display: flex;
+            gap: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.5);
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            color: var(--text-main);
+            background: var(--bg-color);
+        }
+
+        .nav-btn.active {
+            background: var(--text-main);
+            color: #fff;
+        }
+
+        /* --- SECTIONS ANIMATION --- */
+        .section {
+            display: none;
+            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HOME SECTION --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 30px;
+            object-fit: cover;
+            box-shadow: 15px 15px 0px var(--primary-light);
+            border: 2px solid var(--card-bg);
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tagline {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        /* --- TIMELINE & RESUME --- */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 35px;
+            border-left: 2px dashed var(--border);
+        }
+
+        .timeline-item::before {
+            content: '🚀';
+            position: absolute;
+            left: -15px;
+            top: 0;
+            background: var(--bg-color);
+            border-radius: 50%;
+            padding: 2px;
+            font-size: 1.2rem;
+        }
+
+        .timeline-role {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .timeline-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .timeline-desc {
+            color: var(--text-muted);
+            line-height: 1.7;
+            padding-left: 15px;
+        }
+
+        /* --- SKILLS PILLS --- */
+        .skills-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .skill-pill {
+            padding: 10px 20px;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 100px;
+            font-weight: 600;
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+
+        .skill-pill:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            transform: scale(1.05);
+        }
+
+        /* --- GRID LAYOUTS --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        /* KHUSUS HALAMAN KONTAK */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.8fr;
+            gap: 25px;
+        }
+
+        /* --- FORM STYLES --- */
+        .input-field {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+            background: #f8fafc;
+        }
+        
+        .input-field:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero { text-align: center; justify-content: center; }
+            .hero-img { margin-bottom: 20px; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .nav-btn span { display: none; }
+            .nav-btn { padding: 15px; }
+            .floating-nav { width: 90%; justify-content: space-around; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- HOME SECTION -->
+        <section id="home" class="section active">
+            <div class="card hero">
+                <!-- INSERT YOUR DIRECT PHOTO LINK BELOW -->
+                <img src="https://i.ibb.co.com/T6MFNfN/foto-cv-2.png" alt="M. Adib Nurhasan" class="hero-img">
+                <div class="hero-text">
+                    <h1>Hi, I'm <span>Adib.</span> 👋</h1>
+                    <p class="tagline">Finance Pro × System Automation Enthusiast</p>
+                    <p style="color: var(--text-muted); line-height: 1.8; max-width: 500px;">
+                        I specialize in client-facing roles and autonomous problem-solving. Beyond traditional accounting, I'm passionate about building custom applications to digitize workflows, eliminate manual data entry, and create smarter business ecosystems.
+                    </p>
+                    
+                    <!-- TOMBOL CALL TO ACTION (DOWNLOAD CV & LET'S TALK) -->
+                    <div style="margin-top: 25px; display: flex; gap: 15px; flex-wrap: wrap;">
+                        <!-- Ganti TULISAN INI DENGAN LINK GOOGLE DRIVE ANDA -->
+                        <a href="https://drive.google.com/file/d/1Xb8o9b0jQdd40etwjXqtvrWPMZiK3Yto/view?usp=sharing" target="_blank" style="text-decoration: none;">
+                            <button style="background: transparent; color: var(--primary); border: 2px solid var(--primary); padding: 12px 24px; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'; this.style.color='white'" onmouseout="this.style.background='transparent'; this.style.color='var(--primary)'">
+                                <i class="fa-solid fa-file-pdf"></i> <span>Download CV</span>
+                            </button>
+                        </a>
+                        
+                        <button onclick="switchTab('contact', document.querySelectorAll('.nav-btn')[3])" style="background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: background 0.3s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                            <i class="fa-solid fa-paper-plane"></i> <span>Let's Talk</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="card" style="margin-top: 25px;">
+                <h3 style="margin-bottom: 15px;">⚡ Core Tech & Finance Skills</h3>
+                <div class="skills-wrapper">
+                    <div class="skill-pill">Accounting & Tax</div>
+                    <div class="skill-pill">AR & Collection</div>
+                    <div class="skill-pill">Auditing</div>
+                    <div class="skill-pill">Development & Automation</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESUME SECTION -->
+        <section id="resume" class="section">
+            
+            <!-- HEADER RESUME DENGAN TOMBOL DOWNLOAD -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px;">
+                <h2 class="section-title" style="margin-bottom: 0;"><i class="fa-solid fa-briefcase"></i> Experience</h2>
+                
+                <!-- Ganti TULISAN INI DENGAN LINK GOOGLE DRIVE ANDA -->
+                <a href="https://drive.google.com/file/d/1Xb8o9b0jQdd40etwjXqtvrWPMZiK3Yto/view?usp=sharing" target="_blank" style="text-decoration: none;">
+                    <button style="background: var(--primary-light); color: var(--primary); border: none; padding: 10px 20px; border-radius: 12px; font-weight: 600; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'; this.style.color='white'" onmouseout="this.style.background='var(--primary-light)'; this.style.color='var(--primary)'">
+                        <i class="fa-solid fa-download"></i> <span>Save PDF</span>
+                    </button>
+                </a>
+            </div>
+            
+            <div class="card" style="margin-bottom: 30px;">
+                <div class="timeline-item">
+                    <div class="timeline-role">Finance AR & Collection Supervisor</div>
+                    <div class="timeline-meta">
+                        <span style="color: var(--text-muted); font-weight: 500;">PT. Sinar Cempaka Sukses</span>
+                        <span class="badge">2017 - Present</span>
+                    </div>
+                    <ul class="timeline-desc">
+                        <li>Spearheaded a new AR automation system, reducing manual workload by 50% through digitalizing physical invoices and transitioning to email delivery.</li>
+                        <li>Successfully integrated the billing invoice system with the Coretax API, ensuring seamless and real-time recording of receivables without double data entry.</li>
+                        <li>Innovated collection operations by deploying automated WhatsApp and Email payment reminder scripts, enabling the team to focus on resolving complex debt cases.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item" style="border-left: none; margin-bottom: 0;">
+                    <style>.timeline-item:last-child::before { content: '💼'; }</style>
+                    <div class="timeline-role">Accounts Receivable (AR)</div>
+                    <div class="timeline-meta">
+                        <span style="color: var(--text-muted); font-weight: 500;">PT. Andalan Finance Indonesia</span>
+                        <span class="badge">2013 - 2017</span>
+                    </div>
+                    <ul class="timeline-desc">
+                        <li>Managed billing accounts to maintain exceptional collection rates while preserving positive customer relationships.</li>
+                        <li>Strategically negotiated and facilitated payment restructuring plans, successfully preventing total loss on high-risk accounts.</li>
+                        <li>Consistently surpassed monthly and quarterly financial targets for successfully raised funds.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Education</h2>
+            <div class="card">
+                <div class="timeline-role">Bachelor's Degree in Economics</div>
+                <div class="timeline-meta" style="margin-bottom: 0;">
+                    <span style="color: var(--text-muted); font-weight: 500;">Jakarta Islamic University</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="section">
+            <h2 class="section-title"><i class="fa-solid fa-code"></i> System Portfolios</h2>
+            <p style="color: var(--text-muted); margin-bottom: 25px;">Highlighting my independent initiatives in digital transformation, UI development, and full-cycle finance automation.</p>
+            
+            <div class="project-grid">
+                <div class="card project-card">
+                    <div>
+                        <div style="font-size: 2rem; margin-bottom: 15px;">🛍️</div>
+                        <h3 style="margin-bottom: 10px;">Mall Reward Point System</h3>
+                        <div style="display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap;">
+                            <span class="badge" style="background: #fdf2f8; color: #db2777;">Low-Code App</span>
+                            <span class="badge" style="background: #f3e8ff; color: #9333ea;">Loyalty</span>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                            Developed a digital loyalty and reward point tracking application for Green Pramuka Square Mall, streamlining customer engagement and providing actionable management reporting.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card project-card">
+                    <div>
+                        <div style="font-size: 2.2rem; margin-bottom: 15px;"><i class="fa-solid fa-id-badge" style="color: #0284c7;"></i></div>
+                        <h3 style="margin-bottom: 10px;">Tenant Digital ID Card</h3>
+                        <div style="display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap;">
+                            <span class="badge" style="background: #e0f2fe; color: #0284c7;">Web System</span>
+                            <span class="badge" style="background: #f1f5f9; color: #475569;">Access Control</span>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                            Engineered a centralized digital ID card platform for Green Pramuka Square tenants, replacing physical badges with a dynamic, easily verifiable digital credential system.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card project-card">
+                    <div>
+                        <div style="font-size: 2rem; margin-bottom: 15px;">🎮</div>
+                        <h3 style="margin-bottom: 10px;">Gamezone Accounting System</h3>
+                        <div style="display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap;">
+                            <span class="badge" style="background: #ecfdf5; color: #059669;">Finance</span>
+                            <span class="badge" style="background: #fffbeb; color: #d97706;">Automation</span>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                            Built a comprehensive accounting and financial reporting tool tailored for a PlayStation rental business, automating daily revenue tracking, digital billing, and tax calculations.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card project-card">
+                    <div>
+                        <div style="font-size: 2rem; margin-bottom: 15px;">📊</div>
+                        <h3 style="margin-bottom: 10px;">WKN Financial System</h3>
+                        <div style="display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap;">
+                            <span class="badge" style="background: #fef2f2; color: #dc2626;">Accounting</span>
+                            <span class="badge" style="background: #eff6ff; color: #2563eb;">Data Management</span>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                            Developed a customized accounting and digital invoicing solution for Wijaya Kreatif Nusantara, digitizing their core financial workflows and streamlining internal record-keeping.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card project-card">
+                    <div>
+                        <div style="font-size: 2rem; margin-bottom: 15px;">🏙️</div>
+                        <h3 style="margin-bottom: 10px;">Residential Dues (IPL) Digitization</h3>
+                        <div style="display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap;">
+                            <span class="badge" style="background: #fdf2f8; color: #db2777;">Google Apps Script</span>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                            Engineered a custom web-based system using Google Workspace ecosystem to digitize the tracking of residential community payments with real-time financial reporting.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card project-card">
+                    <div>
+                        <div style="font-size: 2rem; margin-bottom: 15px;">🤖</div>
+                        <h3 style="margin-bottom: 10px;">Automated AR Notification Bot</h3>
+                        <div style="display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap;">
+                            <span class="badge" style="background: #eff6ff; color: #2563eb;">API Integration</span>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                            Developed custom scripts to automatically dispatch billing reminders to clients via WhatsApp and Email, integrated directly with internal tax systems.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION WITH FORM -->
+        <section id="contact" class="section">
+            <h2 class="section-title"><i class="fa-regular fa-paper-plane"></i> Let's Connect</h2>
+            
+            <div class="contact-grid">
+                
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    <a href="mailto:imeladiib@gmail.com" style="text-decoration: none; flex: 1;">
+                        <div class="card" style="text-align: center; cursor: pointer; height: 100%; display: flex; flex-direction: column; justify-content: center;">
+                            <i class="fa-solid fa-envelope" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;"></i>
+                            <h3>Email Me</h3>
+                            <p style="color: var(--text-muted); margin-top: 5px;">imeladiib@gmail.com</p>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/628567155132" target="_blank" style="text-decoration: none; flex: 1;">
+                        <div class="card" style="text-align: center; cursor: pointer; height: 100%; display: flex; flex-direction: column; justify-content: center;">
+                            <i class="fa-brands fa-whatsapp" style="font-size: 2.5rem; color: #25D366; margin-bottom: 15px;"></i>
+                            <h3>WhatsApp</h3>
+                            <p style="color: var(--text-muted); margin-top: 5px;">+62 856-7155-132</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 10px;">Send a Message</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Leave a message below and I'll get back to you directly to your email.</p>
+                    
+                    <form id="contactForm" onsubmit="submitForm(event)">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                            <div>
+                                <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">Your Name</label>
+                                <input type="text" name="name" class="input-field" required placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">Your Email</label>
+                                <input type="email" name="email" class="input-field" required placeholder="john@company.com">
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 25px;">
+                            <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">Message</label>
+                            <textarea name="message" class="input-field" required rows="4" placeholder="I'd like to discuss a job opportunity..." style="resize: vertical;"></textarea>
+                        </div>
+
+                        <button type="submit" id="submitBtn" style="background: var(--primary); color: white; border: none; padding: 14px 24px; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; width: 100%; transition: background 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px;">
+                            <i class="fa-solid fa-paper-plane"></i> <span>Send Message</span>
+                        </button>
+                        
+                        <div id="statusMessage" style="margin-top: 15px; font-size: 0.9rem; font-weight: 600; text-align: center; display: none;"></div>
+                    </form>
+                </div>
+
+                <div class="card" style="text-align: center; grid-column: 1 / -1;">
+                    <i class="fa-solid fa-location-dot" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 15px;"></i>
+                    <h3>Location</h3>
+                    <p style="color: var(--text-muted); margin-top: 5px;">Jl. Berlian No. 39 Rt. 01/11<br>Bidaracina, Jatinegara, Jakarta Timur 13330</p>
+                </div>
+                
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FLOATING DOCK NAVIGATION -->
+    <nav class="floating-nav">
+        <button class="nav-btn active" onclick="switchTab('home', this)">
+            <i class="fa-solid fa-house"></i> <span>Home</span>
+        </button>
+        <button class="nav-btn" onclick="switchTab('resume', this)">
+            <i class="fa-solid fa-briefcase"></i> <span>Resume</span>
+        </button>
+        <button class="nav-btn" onclick="switchTab('projects', this)">
+            <i class="fa-solid fa-code"></i> <span>Projects</span>
+        </button>
+        <button class="nav-btn" onclick="switchTab('contact', this)">
+            <i class="fa-solid fa-paper-plane"></i> <span>Contact</span>
+        </button>
+    </nav>
+
+    <!-- SCRIPTS -->
+    <script>
+    // Fungsi switchTab biarkan sama seperti aslinya...
+    function switchTab(tabId, element) {
+        document.querySelectorAll('.section').forEach(sec => {
+            sec.classList.remove('active');
+        });
+        document.getElementById(tabId).classList.add('active');
+        
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        element.classList.add('active');
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // FUNGSI SUBMIT BARU UNTUK VERCEL
+    async function submitForm(event) {
+        event.preventDefault(); 
+        
+        const form = document.getElementById('contactForm');
+        const btn = document.getElementById('submitBtn');
+        const status = document.getElementById('statusMessage');
+        
+        // ⚠️ PASTE URL WEB APP GOOGLE SCRIPT ANDA DI SINI
+        const googleScriptURL = 'https://script.google.com/macros/s/AKfycbx48UtDiPj4_a7ODDg0378KTQ0LPp5KocOA1ZK-X6z5TNdCrTCL5c5Oy--hl0hUvKtMGw/exec';
+        
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Sending...</span>';
+        btn.style.opacity = '0.7';
+        btn.disabled = true;
+        status.style.display = 'none';
+
+        try {
+            // Membungkus data dari input form
+            const formData = new FormData(form);
+
+            // Mengirim data form ke API Google Script menggunakan HTTP POST
+            const response = await fetch(googleScriptURL, {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (result.status === 'Berhasil') {
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>Sent!</span>';
+                btn.style.background = '#10b981'; 
+                status.innerHTML = 'Thank you! Your message has been sent directly to Adib.';
+                status.style.color = '#10b981';
+                status.style.display = 'block';
+                form.reset();
+            } else {
+                throw new Error(result.error);
+            }
+        } catch (error) {
+            btn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> <span>Error</span>';
+            btn.style.background = '#ef4444'; 
+            status.innerHTML = 'Oops! Failed to send message. Please try again.';
+            status.style.color = '#ef4444';
+            status.style.display = 'block';
+        } finally {
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>Send Message</span>';
+                btn.style.background = 'var(--primary)';
+                btn.style.opacity = '1';
+                btn.disabled = false;
+                status.style.display = 'none';
+            }, 4000);
+        }
+    }
+</script>
+</body>
+</html>
